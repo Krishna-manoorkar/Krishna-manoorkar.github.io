@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae — Krishna Balajirao Manoorkar, Ph.D.</title>
+  <meta name="description" content="Academic Curriculum Vitae of Krishna Balajirao Manoorkar, Ph.D., Postdoctoral Researcher at the Institute of Computer Science, Czech Academy of Sciences." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .cv-sheet {
+      max-width: 860px;
+      margin: 2.2rem auto 3.5rem;
+      padding: 2.6rem 3rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .cv-top-bar {
+      max-width: 860px;
+      margin: 1.4rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 2px solid var(--navy-primary);
+      margin-bottom: 1.6rem;
+    }
+    .cv-name {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0 0 0.2rem;
+      color: var(--ink-primary);
+    }
+    .cv-role {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--navy-primary);
+      margin: 0;
+    }
+    .cv-contact {
+      text-align: right;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .cv-sec {
+      margin-bottom: 1.55rem;
+    }
+    .cv-sec:last-child {
+      margin-bottom: 0;
+    }
+    .cv-sec-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+      margin: 0 0 0.7rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .cv-sub-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0.9rem 0 0.45rem;
+    }
+    .cv-pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+    .cv-pub-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      line-height: 1.52;
+    }
+    .cv-pub-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+    }
+    @media (max-width: 680px) {
+      .cv-sheet {
+        padding: 1.5rem 1.25rem;
+        margin: 1rem;
+      }
+      .cv-contact {
+        text-align: left;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      .cv-top-bar { display: none !important; }
+      .cv-sheet {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .cv-sec, .cv-pub-row, .timeline-entry {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-top-bar">
+    <a href="index.html" class="profile-btn" id="cv-back-btn">← Back to Homepage</a>
+    <button type="button" class="profile-btn primary" id="cv-print-btn">Print / Save as PDF</button>
+  </div>
+
+  <main class="cv-sheet" id="cv-mount"></main>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("kbm-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+      document.getElementById("cv-print-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      const d = window.SITE_DATA || {};
+      const p = d.profile || {};
+      const secs = Array.isArray(d.sections) ? d.sections : [];
+      const pubs = Array.isArray(d.publications) ? d.publications : [];
+
+      function findBlockByCvRole(role) {
+        for (let i = 0; i < secs.length; i++) {
+          const s = secs[i];
+          if (s.left && s.left.cvRole === role) return s.left;
+          if (s.right && s.right.cvRole === role) return s.right;
+          if (s.cvRole === role) return s;
+        }
+        return null;
+      }
+
+      function renderTimeline(items) {
+        return (items || []).map(function (it) {
+          const placeText = it.place || [it.venue, it.location].filter(Boolean).join(", ");
+          return `
+            <li class="timeline-entry">
+              <span class="timeline-date">${it.date || ""}</span>
+              <div>
+                <div class="timeline-role">${it.title || ""}</div>
+                ${placeText ? `<p class="timeline-place">${placeText}</p>` : ""}
+                ${it.detail ? `<p class="timeline-detail">${it.detail}</p>` : ""}
+              </div>
+            </li>`;
+        }).join("");
+      }
+
+      const eduBlock = findBlockByCvRole("education");
+      const appointments = eduBlock ? (eduBlock.items || []).filter(function (x) { return x.isAppointment; }) : [];
+      const degrees = eduBlock ? (eduBlock.items || []).filter(function (x) { return !x.isAppointment; }) : [];
+      const visitsBlock = findBlockByCvRole("visits");
+      const invitedBlock = findBlockByCvRole("invitedTalks");
+      const contribBlock = findBlockByCvRole("contributedTalks");
+      const teachingBlock = findBlockByCvRole("teaching");
+      const serviceBlock = findBlockByCvRole("service");
+
+      const pubGroups = [
+        { key: "preprint", label: "Preprints & Submitted Manuscripts" },
+        { key: "journal", label: "International Peer-Reviewed Journals" },
+        { key: "conference", label: "Refereed Conference and Workshop Proceedings" }
+      ];
+
+      let pubHtml = "";
+      pubGroups.forEach(function (g) {
+        const items = pubs.filter(function (x) { return x.type === g.key; });
+        if (!items.length) return;
+        pubHtml += `<h3 class="cv-sub-title">${g.label}</h3><ol class="cv-pub-list">`;
+        items.forEach(function (item) {
+          const link = item.doi
+            ? ` <a href="https://doi.org/${item.doi}" target="_blank" rel="noopener noreferrer" class="email-mono">doi:${item.doi}</a>`
+            : item.arxiv
+            ? ` <a href="https://arxiv.org/abs/${item.arxiv}" target="_blank" rel="noopener noreferrer" class="email-mono">arXiv:${item.arxiv}</a>`
+            : "";
+          const details = item.venueDetails ? `, ${item.venueDetails}` : "";
+          pubHtml += `
+            <li class="cv-pub-row">
+              <span class="cv-pub-id">[${item.id}]</span>
+              <span><strong>${item.title}</strong>. ${(item.authors || []).join(", ")}. <em>${item.venue}</em>${details}, ${item.year}.${link}</span>
+            </li>`;
+        });
+        pubHtml += "</ol>";
+      });
+
+      const orcidLink = (p.links || []).find(function (l) { return l.label === "ORCID"; });
+
+      let html = `
+        <header class="cv-header">
+          <div>
+            <h1 class="cv-name">${p.name || ""}</h1>
+            <p class="cv-role">Postdoctoral Researcher</p>
+          </div>
+          <div class="cv-contact">
+            Institute of Computer Science, Czech Academy of Sciences<br />
+            Pod Vodárenskou věží 271/2, 182 00 Prague 8, Czechia<br />
+            ${p.email ? `<a href="mailto:${p.email}" class="email-mono">${p.email}</a>` : ""}
+            ${orcidLink ? ` · <a href="${orcidLink.url}" target="_blank" rel="noopener noreferrer">ORCID: 0000-0003-3664-7757</a>` : ""}
+          </div>
+        </header>`;
+
+      if (appointments.length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Academic Appointments</h2><ul class="timeline-list">${renderTimeline(appointments)}</ul></section>`;
+      }
+      if (degrees.length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Education</h2><ul class="timeline-list">${renderTimeline(degrees)}</ul></section>`;
+      }
+      if (p.cvInterests && p.cvInterests.length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Research Interests</h2>` +
+          p.cvInterests.map(function (r) { return `<p style="margin: 0 0 0.35rem; font-size: 0.9rem;"><strong>${r.category}:</strong> ${r.text}</p>`; }).join("") +
+          `</section>`;
+      }
+      if (pubHtml) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Publications &amp; Preprints</h2>${pubHtml}</section>`;
+      }
+      if (p.cvHonours && p.cvHonours.length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Scholarships &amp; Honours</h2><ul class="timeline-list">${renderTimeline(p.cvHonours)}</ul></section>`;
+      }
+      if (visitsBlock && (visitsBlock.items || []).length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">International Research Visits</h2><ul class="timeline-list">${renderTimeline(visitsBlock.items)}</ul></section>`;
+      }
+      if ((invitedBlock && (invitedBlock.items || []).length) || (contribBlock && (contribBlock.items || []).length)) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Talks &amp; Presentations</h2>`;
+        if (invitedBlock && (invitedBlock.items || []).length) {
+          html += `<h3 class="cv-sub-title">Invited Seminar and Workshop Talks</h3><ul class="timeline-list">${renderTimeline(invitedBlock.items)}</ul>`;
+        }
+        if (contribBlock && (contribBlock.items || []).length) {
+          html += `<h3 class="cv-sub-title">Contributed Conference Talks</h3><ul class="timeline-list">${renderTimeline(contribBlock.items)}</ul>`;
+        }
+        html += `</section>`;
+      }
+      if (teachingBlock && (teachingBlock.items || []).length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Teaching &amp; Supervision</h2><ul class="timeline-list">${renderTimeline(teachingBlock.items)}</ul>` +
+          (teachingBlock.footnote ? `<p class="timeline-detail" style="margin-top: 0.65rem;">${teachingBlock.footnote}</p>` : "") +
+          `</section>`;
+      }
+      if (serviceBlock && (serviceBlock.items || []).length) {
+        html += `<section class="cv-sec"><h2 class="cv-sec-title">Academic Service</h2>` +
+          serviceBlock.items.map(function (s) { return `<p style="margin: 0 0 0.4rem; font-size: 0.89rem;"><strong>${s.title}:</strong> ${s.description}</p>`; }).join("") +
+          `</section>`;
+      }
+
+      document.getElementById("cv-mount").innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
