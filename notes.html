@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working Notes &amp; AI Explorations — Krishna B. Manoorkar</title>
+  <meta name="description" content="Informal working notes, small mathematical observations, conjectures, and AI reasoning explorations in non-classical logic by Krishna Balajirao Manoorkar." />
+  <link rel="canonical" href="https://krishna-manoorkar.github.io/notes.html" />
+
+  <!-- Google Fonts: Source Serif 4, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp LaTeX math ($...$ and $$...$$) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" id="notes-brand-link">Krishna B. Manoorkar</a>
+
+      <nav aria-label="Primary navigation" class="nav-controls">
+        <ul class="nav-links" id="notes-nav-links">
+          <li><a href="index.html" id="nav-back-home">← Homepage</a></li>
+          <li><a href="notes.html" class="active" id="nav-active-notes">Notes</a></li>
+          <li><a href="cv.html" id="nav-notes-cv">CV</a></li>
+        </ul>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch color theme"></button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="notes-header-section">
+      <div class="container">
+        <h1 class="notes-page-title" id="notes-title">Working Notes &amp; AI Explorations</h1>
+        <p class="notes-page-subtitle" id="notes-subtitle"></p>
+
+        <div class="disclaimer-box" role="note" aria-label="Verification status disclaimer">
+          <div class="disclaimer-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Note on Verification &amp; Scope</span>
+          </div>
+          <div id="notes-disclaimer-text"></div>
+          <div class="badge-legend">
+            <span>Status tags:</span>
+            <span><span class="status-badge sketch">Unverified AI Sketch</span> Open conjecture / unchecked AI argument</span>
+            <span><span class="status-badge verified">Checked</span> Verified by hand or proof assistant</span>
+            <span><span class="status-badge observation">AI Observation</span> Behavior or failure mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="pub-toolbar" id="notes-toolbar" style="display: none;">
+          <div class="pub-toolbar-top">
+            <div class="filter-tabs" role="tablist" aria-label="Filter notes by verification status">
+              <button type="button" class="filter-tab active" data-status="all" id="note-tab-all">All <span class="tab-count" id="note-count-all">0</span></button>
+              <button type="button" class="filter-tab" data-status="sketch" id="note-tab-sketch">Unverified Sketches <span class="tab-count" id="note-count-sketch">0</span></button>
+              <button type="button" class="filter-tab" data-status="verified" id="note-tab-verified">Checked <span class="tab-count" id="note-count-verified">0</span></button>
+              <button type="button" class="filter-tab" data-status="observation" id="note-tab-observation">Observations <span class="tab-count" id="note-count-observation">0</span></button>
+            </div>
+
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" class="search-input" id="notes-search-input" placeholder="Search notes, logic topics, models…" aria-label="Search notes" />
+              <button type="button" class="search-clear" id="notes-search-clear" aria-label="Clear search">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notes-container" class="notes-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner" id="notes-footer-mount"></div>
+  </footer>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const data = window.SITE_DATA || {};
+      const profile = data.profile || {};
+      const notesCfg = data.notesPage || {};
+      const activeNotes = (Array.isArray(notesCfg.items) ? notesCfg.items : []).filter(function (n) {
+        return n && n.enabled !== false;
+      });
+
+      const state = {
+        statusFilter: "all",
+        query: ""
+      };
+
+      const STATUS_META = {
+        sketch: { label: "Unverified AI Sketch", cls: "sketch" },
+        verified: { label: "Checked", cls: "verified" },
+        observation: { label: "AI Observation", cls: "observation" }
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Theme
+      const savedTheme = localStorage.getItem("kbm-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+      function updateThemeIcon() {
+        const btn = document.getElementById("theme-toggle-btn");
+        if (!btn) return;
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        btn.innerHTML = isDark
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      }
+      updateThemeIcon();
+      document.getElementById("theme-toggle-btn").addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("kbm-theme", next);
+        updateThemeIcon();
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById("mobile-menu-toggle");
+      const navLinks = document.getElementById("notes-nav-links");
+      if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          mobileBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      // Header & Footer copy
+      if (profile.navBrand) document.getElementById("notes-brand-link").textContent = profile.navBrand;
+      if (notesCfg.navLabel) document.getElementById("nav-active-notes").textContent = notesCfg.navLabel;
+      if (profile.cvUrl) document.getElementById("nav-notes-cv").setAttribute("href", profile.cvUrl);
+      if (notesCfg.title) document.getElementById("notes-title").textContent = notesCfg.title;
+      if (notesCfg.subtitle) document.getElementById("notes-subtitle").textContent = notesCfg.subtitle;
+      if (notesCfg.disclaimer) document.getElementById("notes-disclaimer-text").innerHTML = notesCfg.disclaimer;
+
+      const footerEl = document.getElementById("notes-footer-mount");
+      if (footerEl) {
+        footerEl.innerHTML = `
+          <div><strong>${escapeHtml(profile.name || "Krishna Balajirao Manoorkar")}${profile.honorific ? ", " + escapeHtml(profile.honorific) : ""}</strong> · Institute of Computer Science, Czech Academy of Sciences</div>
+          <div class="footer-links">
+            <a href="index.html">Homepage</a>
+            ${profile.email ? `<a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a>` : ""}
+          </div>`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById("site-toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+      }
+
+      function renderMath() {
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(document.getElementById("notes-container"), {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function matchesNote(n) {
+        if (state.statusFilter !== "all" && n.status !== state.statusFilter) return false;
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const hay = [
+            n.title || "",
+            n.summary || "",
+            n.details || "",
+            n.tool || "",
+            n.date || "",
+            (n.topics || []).join(" ")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function updateCounts() {
+        const counts = { all: 0, sketch: 0, verified: 0, observation: 0 };
+        activeNotes.forEach(function (n) {
+          let qOk = true;
+          if (state.query) {
+            const q = state.query.toLowerCase();
+            qOk = [n.title || "", n.summary || "", n.details || "", n.tool || "", (n.topics || []).join(" ")].join(" ").toLowerCase().includes(q);
+          }
+          if (qOk) {
+            counts.all += 1;
+            if (counts[n.status] !== undefined) counts[n.status] += 1;
+          }
+        });
+        Object.keys(counts).forEach(function (k) {
+          const el = document.getElementById("note-count-" + k);
+          if (el) el.textContent = counts[k];
+        });
+      }
+
+      function renderNotes() {
+        const container = document.getElementById("notes-container");
+        const toolbar = document.getElementById("notes-toolbar");
+        if (!container) return;
+
+        if (activeNotes.length === 0) {
+          if (toolbar) toolbar.style.display = "none";
+          container.innerHTML = `
+            <div class="empty-state">
+              <strong>No public working notes posted yet.</strong><br />
+              <span style="font-size: 0.88rem; color: var(--ink-muted);">Check back soon for informal observations, conjectures, and AI-assisted explorations in non-classical logic.</span>
+            </div>`;
+          return;
+        }
+
+        if (toolbar) toolbar.style.display = "flex";
+        updateCounts();
+
+        const filtered = activeNotes.filter(matchesNote);
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state">No notes match the current filter.</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (n) {
+          const meta = STATUS_META[n.status] || STATUS_META.sketch;
+          const topicsHtml = (n.topics || []).map(function (t) {
+            return `<span class="topic-tag">${escapeHtml(t)}</span>`;
+          }).join("");
+
+          let actions = "";
+          if (n.details) {
+            actions += `<button type="button" class="pub-toggle-btn" data-note-drawer="details-${escapeHtml(n.id)}" id="btn-details-${escapeHtml(n.id)}">Read Note / Sketch</button>`;
+          }
+          if (n.pdf) {
+            actions += `<a class="pub-badge-link" href="${escapeHtml(n.pdf)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>`;
+          }
+          if (n.link) {
+            actions += `<a class="pub-badge-link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">Code / Link ↗</a>`;
+          }
+          actions += `<button type="button" class="copy-inline-btn" data-copy-anchor="${escapeHtml(n.id)}" title="Copy direct link to this note"># Link</button>`;
+
+          return `
+            <article class="note-card" id="${escapeHtml(n.id)}">
+              <div class="note-meta-row">
+                ${n.date ? `<span class="note-date">${escapeHtml(n.date)}</span>` : ""}
+                <span class="status-badge ${meta.cls}">${escapeHtml(meta.label)}</span>
+                ${n.tool ? `<span class="tool-badge">${escapeHtml(n.tool)}</span>` : ""}
+                ${topicsHtml}
+              </div>
+              <h2 class="note-title">${escapeHtml(n.title)}</h2>
+              ${n.summary ? `<div class="note-summary">${n.summary}</div>` : ""}
+              <div class="pub-actions">${actions}</div>
+              ${n.details ? `<div class="note-details" id="details-${escapeHtml(n.id)}">${n.details}</div>` : ""}
+            </article>`;
+        }).join("");
+
+        container.querySelectorAll("[data-note-drawer]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-note-drawer");
+            const drawer = document.getElementById(id);
+            if (!drawer) return;
+            const open = drawer.classList.toggle("open");
+            btn.classList.toggle("open", open);
+            btn.textContent = open ? "Hide Note / Sketch" : "Read Note / Sketch";
+          });
+        });
+
+        container.querySelectorAll("[data-copy-anchor]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-copy-anchor");
+            const url = window.location.origin + window.location.pathname + "#" + id;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                showToast("Copied note link to clipboard");
+              });
+            }
+          });
+        });
+
+        // Open deep-linked note automatically if URL has #note-id
+        if (window.location.hash) {
+          const targetId = window.location.hash.slice(1);
+          const drawer = document.getElementById("details-" + targetId);
+          const btn = document.getElementById("btn-details-" + targetId);
+          if (drawer && !drawer.classList.contains("open")) {
+            drawer.classList.add("open");
+            if (btn) {
+              btn.classList.add("open");
+              btn.textContent = "Hide Note / Sketch";
+            }
+          }
+        }
+
+        renderMath();
+      }
+
+      document.querySelectorAll("[data-status]").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.statusFilter = tab.getAttribute("data-status") || "all";
+          document.querySelectorAll("[data-status]").forEach(function (t) {
+            t.classList.toggle("active", t === tab);
+          });
+          renderNotes();
+        });
+      });
+
+      const searchInput = document.getElementById("notes-search-input");
+      const clearBtn = document.getElementById("notes-search-clear");
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          state.query = searchInput.value.trim();
+          if (clearBtn) clearBtn.classList.toggle("visible", state.query.length > 0);
+          renderNotes();
+        });
+      }
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener("click", function () {
+          searchInput.value = "";
+          state.query = "";
+          clearBtn.classList.remove("visible");
+          renderNotes();
+          searchInput.focus();
+        });
+      }
+
+      renderNotes();
+      window.addEventListener("load", renderMath);
+    })();
+  </script>
+</body>
+</html>

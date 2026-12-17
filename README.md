@@ -75,3 +75,23 @@ At the top of `data.js` under `profile`:
 - **Bio / Contact / Links:** Edit `bioParagraphs`, `email`, `office`, or `links`.
 - **Replace or hide portrait:** Replace `assets/photo.jpg` with a new image, or set `showPhoto: false` for a typography-only header.
 - **Direct LaTeX PDF CV:** Drop your compiled Overleaf PDF at `assets/cv.pdf` and change `cvUrl: "cv.html"` to `cvUrl: "assets/cv.pdf"`.
+
+### 5. Post or Toggle Working Notes & AI Explorations (`notes.html`)
+In `data.js`, scroll to `notesPage`:
+- **Hide or show the `Notes` menu tab:** Set `notesPage.enabled` to `false` or `true`.
+- **Add or publish a note:** Add an item inside `notesPage.items` (or edit one of the two pre-included templates) and set `enabled: true`. Use `String.raw` around `summary` and `details` so you can write normal LaTeX math (`$...$` and `$$...$$`) without doubling backslashes:
+  ```js
+  {
+    id: "ai-modal-note-1",
+    enabled: true,
+    date: "Dec 2026",
+    status: "sketch", // "sketch" (Unverified AI Sketch) | "verified" (Checked) | "observation" (AI Observation)
+    tool: "LLM Exploration",
+    title: "Candidate proof sketch on ...",
+    topics: ["Modal Logic", "Conjecture"],
+    summary: String.raw`Brief overview with inline math like $\Box(p \to q) \to (\Box p \to \Box q)$.`,
+    details: String.raw`<p>Full sketch or observation:</p><p>$$\Gamma \vdash \varphi \to \psi$$</p><p><strong>Still to check:</strong> ...</p>`,
+    pdf: "",  // optional PDF path e.g. "assets/notes/sketch1.pdf"
+    link: ""  // optional external GitHub/Lean/gist link
+  }
+  ```

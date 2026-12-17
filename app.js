@@ -110,6 +110,11 @@
       items.push(`<li><a href="#${escapeHtml(sec.id)}" id="nav-link-${escapeHtml(sec.id)}">${escapeHtml(label)}</a></li>`);
     });
 
+    if (data.notesPage && data.notesPage.enabled !== false) {
+      const notesLabel = data.notesPage.navLabel || "Notes";
+      items.push(`<li><a href="notes.html" id="nav-link-notes">${escapeHtml(notesLabel)}</a></li>`);
+    }
+
     if (profile.showCvInNav !== false && profile.cvUrl) {
       const isExternalPdf = /\.pdf($|\?)/i.test(profile.cvUrl);
       const targetAttr = isExternalPdf ? ' target="_blank" rel="noopener noreferrer"' : "";

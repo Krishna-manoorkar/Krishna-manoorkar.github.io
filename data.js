@@ -74,6 +74,59 @@ window.SITE_DATA = {
   },
 
   // ========================================================================
+  // 1B. WORKING NOTES & AI EXPLORATIONS SUBPAGE (`notes.html`)
+  // ========================================================================
+  // - Set `enabled: false` on `notesPage` to hide "Notes" from the top menu.
+  // - Add notes inside `items: [...]` below and set `enabled: true` on a note
+  //   when you are ready for it to appear publicly.
+  // - LaTeX math is supported automatically in `summary` and `details`:
+  //   use `$...$` for inline math and `$$...$$` for display equations.
+  //   (Remember to double backslashes inside JS strings, e.g. `$\\Box \\varphi$`
+  //   or use String.raw`$\Box \varphi$`!)
+  notesPage: {
+    enabled: true,
+    navLabel: "Notes",
+    title: "Working Notes & AI Explorations",
+    subtitle: "Small observations, conjectures, candidate proof sketches, and experiments with AI reasoning in logic",
+    disclaimer:
+      'These are informal working notes, small mathematical observations, and experiments with AI reasoning systems. Entries tagged <strong>Unverified AI Sketch</strong> have not yet been fully verified by hand or in a proof assistant and should be treated strictly as open conjectures or exploratory proof sketches rather than established results. Comments, counterexamples, and pointers are very welcome at <a href="mailto:manoorkar@cs.cas.cz">manoorkar@cs.cas.cz</a>.',
+
+    items: [
+      // ---- TEMPLATE 1: Unverified AI Proof Sketch / Conjecture (set `enabled: true` when ready) ----
+      {
+        id: "example-ai-sketch",
+        enabled: false,
+        date: "Dec 2026",
+        status: "sketch", // "sketch" (Unverified AI Sketch) | "verified" (Checked) | "observation" (AI Observation / Failure Mode)
+        tool: "LLM Exploration", // optional tag (e.g. model name, "Lean 4 + LLM", etc.)
+        title: "Template: Candidate proof sketch or conjecture from AI exploration",
+        topics: ["Modal Logic", "Conjecture"],
+        summary: String.raw`Short 1–2 sentence summary of the question or candidate observation (supports LaTeX math such as $\Box(p \to q) \to (\Box p \to \Box q)$).`,
+        details: String.raw`<p>Write the full observation, prompt context, or proof sketch here. Display equations render automatically:</p>
+<p>$$\Gamma, \varphi \vdash \psi \quad \Longleftrightarrow \quad \Gamma \vdash \varphi \to \psi$$</p>
+<p><strong>What still needs checking:</strong> Note which lemma or edge case remains unverified.</p>`,
+        pdf: "",  // optional: "assets/notes/note1.pdf"
+        link: ""  // optional: external GitHub/Lean/gist URL
+      },
+
+      // ---- TEMPLATE 2: Checked Observation or Interesting AI Failure Mode ----
+      {
+        id: "example-checked-note",
+        enabled: false,
+        date: "Dec 2026",
+        status: "verified", // "verified" | "sketch" | "observation"
+        tool: "Checked by Hand",
+        title: "Template: Small verified observation or counterexample",
+        topics: ["Non-Classical Logic", "Counterexample"],
+        summary: String.raw`Brief description of a small counterexample or observation verified manually or in Lean.`,
+        details: String.raw`<p>Full details of the construction or countermodel.</p>`,
+        pdf: "",
+        link: ""
+      }
+    ]
+  },
+
+  // ========================================================================
   // 2. PAGE SECTIONS (Add, remove, reorder, or set `enabled: false`)
   // ========================================================================
   // Supported section `type` values:
