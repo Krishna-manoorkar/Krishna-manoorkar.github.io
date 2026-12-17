@@ -134,7 +134,7 @@ window.SITE_DATA = {
 
     {
       id: "background",
-      enabled: true,
+      enabled: false,
       navLabel: "Background",
       title: "Appointments, Education & Research Visits",
       type: "two-column",
@@ -188,7 +188,7 @@ window.SITE_DATA = {
 
     {
       id: "talks",
-      enabled: true,
+      enabled: false,
       navLabel: "Talks",
       title: "Talks & Presentations",
       type: "two-column",
@@ -228,7 +228,7 @@ window.SITE_DATA = {
 
     {
       id: "teaching",
-      enabled: true,
+      enabled: false,
       navLabel: "Teaching & Service",
       title: "Teaching & Academic Service",
       type: "two-column",
