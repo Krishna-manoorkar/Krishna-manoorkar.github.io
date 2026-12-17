@@ -206,6 +206,10 @@
               { left: "$", right: "$", display: false },
               { left: "\\(", right: "\\)", display: false }
             ],
+            macros: {
+              "\\im": "\\operatorname{im}",
+              "\\id": "\\operatorname{id}"
+            },
             throwOnError: false
           });
         }
@@ -273,16 +277,20 @@
 
         container.innerHTML = filtered.map(function (n) {
           const meta = STATUS_META[n.status] || STATUS_META.sketch;
+          const isOpen = Boolean(n.defaultOpen);
           const topicsHtml = (n.topics || []).map(function (t) {
             return `<span class="topic-tag">${escapeHtml(t)}</span>`;
           }).join("");
 
           let actions = "";
           if (n.details) {
-            actions += `<button type="button" class="pub-toggle-btn" data-note-drawer="details-${escapeHtml(n.id)}" id="btn-details-${escapeHtml(n.id)}">Read Note / Sketch</button>`;
+            actions += `<button type="button" class="pub-toggle-btn${isOpen ? " open" : ""}" data-note-drawer="details-${escapeHtml(n.id)}" id="btn-details-${escapeHtml(n.id)}">${isOpen ? "Hide Full Proof" : "Read Full Proof"}</button>`;
           }
           if (n.pdf) {
             actions += `<a class="pub-badge-link" href="${escapeHtml(n.pdf)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>`;
+          }
+          if (n.tex) {
+            actions += `<a class="pub-badge-link" href="${escapeHtml(n.tex)}" target="_blank" rel="noopener noreferrer">LaTeX (.tex) ↗</a>`;
           }
           if (n.link) {
             actions += `<a class="pub-badge-link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">Code / Link ↗</a>`;
@@ -300,7 +308,7 @@
               <h2 class="note-title">${escapeHtml(n.title)}</h2>
               ${n.summary ? `<div class="note-summary">${n.summary}</div>` : ""}
               <div class="pub-actions">${actions}</div>
-              ${n.details ? `<div class="note-details" id="details-${escapeHtml(n.id)}">${n.details}</div>` : ""}
+              ${n.details ? `<div class="note-details${isOpen ? " open" : ""}" id="details-${escapeHtml(n.id)}">${n.details}</div>` : ""}
             </article>`;
         }).join("");
 
@@ -311,7 +319,7 @@
             if (!drawer) return;
             const open = drawer.classList.toggle("open");
             btn.classList.toggle("open", open);
-            btn.textContent = open ? "Hide Note / Sketch" : "Read Note / Sketch";
+            btn.textContent = open ? "Hide Full Proof" : "Read Full Proof";
           });
         });
 

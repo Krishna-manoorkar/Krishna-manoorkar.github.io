@@ -1230,6 +1230,80 @@ a:hover {
   overflow-x: auto;
 }
 
+.note-details h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--navy-primary);
+  margin: 1.35rem 0 0.55rem;
+  padding-bottom: 0.22rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.note-details h3:first-child {
+  margin-top: 0.1rem;
+}
+
+.note-details ul,
+.note-details ol {
+  margin: 0.5rem 0 0.85rem;
+  padding-left: 1.4rem;
+}
+
+.note-details li {
+  margin-bottom: 0.35rem;
+}
+
+.math-thm,
+.math-def {
+  margin: 0.9rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.math-thm {
+  font-style: italic;
+}
+
+.math-thm strong,
+.math-def strong {
+  font-family: var(--font-serif);
+  font-style: normal;
+  color: var(--ink-primary);
+}
+
+.math-proof {
+  margin: 0.85rem 0 1rem;
+}
+
+.math-proof-head {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.math-qed {
+  float: right;
+  font-size: 0.95rem;
+  color: var(--navy-primary);
+  margin-left: 0.5rem;
+}
+
+.math-proof::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 /* ==========================================================================
    Footer & Toast Notification
    ========================================================================== */
