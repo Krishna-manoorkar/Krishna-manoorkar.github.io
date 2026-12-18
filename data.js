@@ -93,9 +93,261 @@ window.SITE_DATA = {
 
     items: [
       {
+        id: "undecidability-residuated-diamond",
+        enabled: true,
+        defaultOpen: false,
+        date: "Dec 2026",
+        status: "sketch", // Change to "verified" anytime if you wish to mark it Checked
+        tool: "AI-Generated Proof",
+        title: "Undecidability and Failure of the Strong Finite Model Property for Lattices with a Residuated Unary Operation",
+        topics: ["Lattice-Based Modal Logic", "Undecidability", "Strong Finite Model Property", "Polarities"],
+        tex: "assets/notes/undecidability-residuated-diamond.tex",
+        summary: String.raw`Let $\Kdia$ denote the class of lattices $(L,\wedge,\vee,\Dia)$ equipped with a residuated unary operation $\Dia$, and let $\Vdiabox$ denote the corresponding variety of expanded algebras $(L,\wedge,\vee,\Dia,\Box)$. By reducing the emptiness problem for unary conjunctive grammars in binary normal form (Jeż and Okhotin, 2010) and constructing infinite countermodels via graded two-sorted polarity-based $\mathrm{LE}$-models, this note shows that the quasi-equational theories of $\Kdia$ and $\Vdiabox$ are undecidable. Consequently, neither $\Kdia$ nor $\Vdiabox$ has the Strong Finite Model Property (and $\Vdiabox$ lacks the Finite Embeddability Property), resolving negatively the unary case $\sigma = (1)$ noted in Buszkowski (2011, Remark 3).`,
+        details: String.raw`<h3>1. Statement of Results</h3>
+<p>Let $\Kdia$ denote the class of algebras $(L,\wedge,\vee,\Dia)$ in the signature $\{\wedge,\vee,\Dia\}$ such that $(L,\wedge,\vee)$ is a lattice and $\Dia \colon L \to L$ is <em>residuated</em>, meaning that for every $y \in L$ there exists $z \in L$ (necessarily unique) such that for all $x \in L$,
+$$\Dia(x) \le y \iff x \le z,$$
+where $x \le y$ abbreviates $x \wedge y = x$. Writing $\Box(y)$ for this unique element $z$, let $\Vdiabox$ denote the variety of algebras $(L,\wedge,\vee,\Dia,\Box)$ in the expanded signature $\{\wedge,\vee,\Dia,\Box\}$ axiomatized by the lattice identities together with
+$$\Dia(x \vee y) = \Dia(x) \vee \Dia(y), \quad \Box(x \wedge y) = \Box(x) \wedge \Box(y), \quad \Dia(\Box(x)) \le x, \quad x \le \Box(\Dia(x)).$$
+Plainly, $\Kdia$ is the exact class of $\{\wedge,\vee,\Dia\}$-reducts of $\Vdiabox$. In every member of $\Kdia$, the operation $\Dia$ is order-preserving and distributes over binary joins; setting $\Dia^0(x) = x$ and $\Dia^{n+1}(x) = \Dia(\Dia^n(x))$, we have $\Dia^n(x \vee y) = \Dia^n(x) \vee \Dia^n(y)$ for all $n \in \mathbb{N}$.</p>
+
+<p>A <em>quasi-identity</em> in a given algebraic signature is an implication of the form
+$$(s_1 = t_1 \;\ \& \;\ \dots \;\ \& \;\ s_r = t_r) \implies s_0 = t_0.$$
+Recall that a class $\mathcal{C}$ of algebras has the <em>Strong Finite Model Property</em> (SFMP) if every quasi-identity in the signature of $\mathcal{C}$ that fails in some member of $\mathcal{C}$ fails in some finite member of $\mathcal{C}$.</p>
+
+<div class="math-thm">
+  <p><strong>Theorem 1.</strong> The quasi-equational theory of $\Kdia$ in the signature $\{\wedge,\vee,\Dia\}$ is undecidable. Consequently, the quasi-equational theory of the variety $\Vdiabox$ in the signature $\{\wedge,\vee,\Dia,\Box\}$ is also undecidable.</p>
+</div>
+
+<div class="math-thm">
+  <p><strong>Corollary 2.</strong> Neither $\Kdia$ nor $\Vdiabox$ has the Strong Finite Model Property. In particular, $\Vdiabox$ lacks the Finite Embeddability Property.</p>
+</div>
+
+<div class="math-proof">
+  <p><span class="math-proof-head">Proof of Corollary 2 from Theorem 1.</span> Since $\Kdia$ is the class of $\{\wedge,\vee,\Dia\}$-reducts of the finitely axiomatizable variety $\Vdiabox$ (and is itself axiomatized by finitely many first-order sentences), the set of $\{\wedge,\vee,\Dia\}$-quasi-identities valid in $\Kdia$ is recursively enumerable. On the other hand, one can effectively enumerate all finite $\{\wedge,\vee,\Dia\}$-algebras $(L,\wedge,\vee,\Dia)$, check whether $(L,\wedge,\vee)$ is a lattice and whether $\forall y \in L\,\exists z \in L\,\forall x \in L\;(\Dia(x) \le y \leftrightarrow x \le z)$, and test whether a given quasi-identity fails in $L$; hence the set of quasi-identities refuted in some finite member of $\Kdia$ is also recursively enumerable. If $\Kdia$ had the SFMP, these two recursively enumerable sets would be complements, contradicting Theorem 1. The same holds for $\Vdiabox$ (for varieties of finite signature, SFMP is equivalent to the Finite Embeddability Property). <span class="math-qed">$\square$</span></p>
+</div>
+
+<div class="math-def">
+  <p><strong>Remark 3.</strong> Corollary 2 resolves negatively the unary case $\sigma = (1)$ noted in [1, Remark 3]. By contrast, the distributive subvariety of $\Vdiabox$ as well as the $\{\wedge,\Dia\}$- and $\{\vee,\Dia\}$-reducts all enjoy the SFMP [1]. Moreover, because the countermodel constructed in Lemma 6 below is a complete lattice (with $\Dia(\bot) = \bot$ and $\Box(\top) = \top$), Theorem 1 and Corollary 2 carry over unchanged to bounded lattices with constants $\{\bot,\top\}$.</p>
+</div>
+
+<h3>2. Unary Conjunctive Grammars</h3>
+<p>A <em>unary conjunctive grammar</em> in <em>binary normal form</em> [5] is a tuple $G = (\{a\},\mathcal{N},P,S)$, where $\{a\}$ is a one-letter terminal alphabet, $\mathcal{N}$ is a finite set of nonterminals, $S \in \mathcal{N}$ is the start symbol, and $P$ is a finite set of rules, each of one of the two forms
+$$A \to a \qquad\text{or}\qquad A \to B_1 C_1 \;\ \& \;\ \dots \;\ \& \;\ B_m C_m \quad (m \ge 1,\; A,B_t,C_t \in \mathcal{N}). \qquad (1)$$
+The generated languages $\{L_G(A)\}_{A \in \mathcal{N}}$, with $L_G(A) \subseteq a^+ = \{a^n : n \ge 1\}$, form the componentwise least family of subsets of $a^+$ closed under the rules of $P$:</p>
+<ul>
+  <li>if $(A \to a) \in P$, then $a^1 \in L_G(A)$;</li>
+  <li>if $(A \to B_1 C_1 \ \& \ \dots \ \& \ B_m C_m) \in P$ and $n \ge 1$ is such that for every $t \in \{1,\dots,m\}$ there exist $j_t,k_t \ge 1$ with $j_t + k_t = n$, $a^{j_t} \in L_G(B_t)$, and $a^{k_t} \in L_G(C_t)$, then $a^n \in L_G(A)$.</li>
+</ul>
+<p>For $B,C \in \mathcal{N}$, we write $L_G(BC) = \{a^{j+k} : a^j \in L_G(B),\; a^k \in L_G(C)\}$; note that every string in $L_G(A)$ has length at least $1$, and every string in $L_G(BC)$ has length at least $2$.</p>
+
+<p>Every conjunctive grammar $G'$ over $\{a\}$ can be effectively converted into a grammar in binary normal form generating $L(G') \cap a^+$, and membership of the empty word $\varepsilon$ in $L(G')$ is decidable by inspection [5, Theorem 1]. By Jeż and Okhotin [4], deciding whether a unary conjunctive grammar generates the empty language is undecidable; hence deciding whether $L_G(S) = \emptyset$ for unary conjunctive grammars $G$ of the form $(1)$ is undecidable.</p>
+
+<h3>3. The Translation $G \mapsto \Phi_G$</h3>
+<p>Let $G = (\{a\},\mathcal{N},P,S)$ be a unary conjunctive grammar in binary normal form. Adding a dummy nonterminal $D \notin \mathcal{N}$ and rule $D \to SS$ if necessary (which does not alter $L_G(S)$), we may assume that $P$ contains at least one conjunctive rule. Let
+$$e_1 = (B_1,C_1),\quad e_2 = (B_2,C_2),\quad \dots,\quad e_K = (B_K,C_K) \qquad (K \ge 1)$$
+be an enumeration of all distinct pairs $(B,C) \in \mathcal{N}^2$ occurring in conjunctive rules of $P$, and set
+$$M = K + 1 \ge 2.$$
+We introduce a finite set $V_0$ of variables consisting of:</p>
+<ul>
+  <li>a source $u_0$, a shared sink $z_0$, and a test variable $v_{\mathrm{test}}$;</li>
+  <li>for each nonterminal $A \in \mathcal{N}$, a prefix variable $r_A$ and a dual-suffix variable $l^{\mathrm{dual}}_A$;</li>
+  <li>for each pair index $I \in \{1,\dots,K\}$, a dedicated sink $z_I$ and a top-suffix variable $l^{\mathrm{top}}_I$;</li>
+  <li>mod-$M$ clock variables $m_i$, $n_i$, and $n_{I,i}$ for each $i \in \{0,\dots,M-1\}$ and $I \in \{1,\dots,K\}$.</li>
+</ul>
+
+<p>Define $\Phi_G$ to be the finite set of $\{\wedge,\vee,\Dia\}$-inequalities consisting of the following five groups:</p>
+<ol style="list-style: none; padding-left: 0.4rem;">
+  <li><strong>(G1)</strong> <em>Sink links and mod-$M$ clocks:</em>
+    $$\begin{aligned}
+      z_0 &\le z_I && (1 \le I \le K), \\
+      u_0 &\le m_0, \qquad \Dia(m_i) \le m_{(i+1)\bmod M} && (0 \le i < M), \\
+      n_0 &\le z_0, \qquad \Dia(n_{(i+1)\bmod M}) \le n_i && (0 \le i < M), \\
+      n_{I,0} &\le z_I, \qquad \Dia(n_{I,(i+1)\bmod M}) \le n_{I,i} && (1 \le I \le K,\; 0 \le i < M).
+    \end{aligned}$$
+  </li>
+  <li><strong>(G2)</strong> <em>Terminal rules:</em> for each rule $(A \to a) \in P$,
+    $$\Dia^M(u_0) \le r_A, \qquad \Dia^M(l^{\mathrm{dual}}_A) \le z_0,$$
+    and $\Dia^M(l^{\mathrm{top}}_I) \le z_I$ for every $I \in \{1,\dots,K\}$ with $C_I = A$.
+  </li>
+  <li><strong>(G3)</strong> <em>Bridges:</em> for each $I \in \{1,\dots,K\}$ with $e_I = (B_I,C_I)$,
+    $$\Dia^I(r_{B_I}) \le l^{\mathrm{dual}}_{C_I}, \qquad r_{B_I} \le l^{\mathrm{top}}_I.$$
+  </li>
+  <li><strong>(G4)</strong> <em>Conjunctive rules:</em> for each rule $(A \to e_{I_1} \ \& \ \dots \ \& \ e_{I_m}) \in P$,
+    $$\begin{gathered}
+      z_{I_1} \wedge \dots \wedge z_{I_m} \wedge m_0 \le r_A, \\
+      l^{\mathrm{dual}}_A \le \Dia^{I_1}(u_0) \vee \dots \vee \Dia^{I_m}(u_0) \vee n_0,
+    \end{gathered}$$
+    and, for every $I \in \{1,\dots,K\}$ with $C_I = A$,
+    $$l^{\mathrm{top}}_I \le \Dia^{I_1}(u_0) \vee \dots \vee \Dia^{I_m}(u_0) \vee n_{I,0}.$$
+  </li>
+  <li><strong>(G5)</strong> <em>Non-emptiness trigger:</em>
+    $$v_{\mathrm{test}} \le l^{\mathrm{dual}}_S, \qquad v_{\mathrm{test}} \le \Dia(v_{\mathrm{test}}).$$
+  </li>
+</ol>
+
+<h3>4. Completeness and Soundness</h3>
+
+<div class="math-thm">
+  <p><strong>Lemma 4 (Completeness).</strong> If $L_G(S) \neq \emptyset$, then $\Kdia \models (\Phi_G \implies v_{\mathrm{test}} \le z_0)$.</p>
+</div>
+
+<div class="math-proof">
+  <p><span class="math-proof-head">Proof.</span> Let $(L,\wedge,\vee,\Dia) \in \Kdia$ satisfy $\Phi_G$ under a valuation that we suppress from the notation. By induction on $q \in \mathbb{N}$, the clock inequalities in (G1) give $\Dia^M(m_0) \le m_0$, $\Dia^M(n_0) \le n_0$, and $\Dia^M(n_{I,0}) \le n_{I,0}$, whence
+  $$\Dia^{Mq}(u_0) \le m_0, \qquad \Dia^{Mq}(n_0) \le z_0, \qquad \Dia^{Mq}(n_{I,0}) \le z_I \qquad (1 \le I \le K) \qquad (2)$$
+  for all $q \in \mathbb{N}$.</p>
+
+  <p>We next show by induction on derivations in $G$ that for every $A \in \mathcal{N}$ and every $a^n \in L_G(A)$,
+  $$\Dia^{Mn}(u_0) \le r_A, \qquad \Dia^{Mn}(l^{\mathrm{dual}}_A) \le z_0, \qquad\text{and}\qquad \Dia^{Mn}(l^{\mathrm{top}}_I) \le z_I \text{ whenever } C_I = A. \qquad (3)$$
+  If $a^1 \in L_G(A)$ is derived from $(A \to a) \in P$, then $(3)$ holds directly by (G2).</p>
+
+  <p>Suppose $a^n \in L_G(A)$ is derived via a conjunctive rule $(A \to e_{I_1} \ \& \ \dots \ \& \ e_{I_m}) \in P$, so that for each $t \in \{1,\dots,m\}$ we have $n = j_t + k_t$ with $a^{j_t} \in L_G(B_{I_t})$ and $a^{k_t} \in L_G(C_{I_t})$ satisfying $(3)$. Using the bridges in (G3) and monotonicity of $\Dia$:</p>
+  <ul>
+    <li>Applying $\Dia^{I_t}$ to $\Dia^{Mj_t}(u_0) \le r_{B_{I_t}}$ gives $\Dia^{Mj_t + I_t}(u_0) \le \Dia^{I_t}(r_{B_{I_t}}) \le l^{\mathrm{dual}}_{C_{I_t}}$; applying $\Dia^{Mk_t}$ then gives
+      $$\Dia^{Mn + I_t}(u_0) \le \Dia^{Mk_t}(l^{\mathrm{dual}}_{C_{I_t}}) \le z_0.$$</li>
+    <li>Combining $\Dia^{Mj_t}(u_0) \le r_{B_{I_t}} \le l^{\mathrm{top}}_{I_t}$ with $\Dia^{Mk_t}$ gives
+      $$\Dia^{Mn}(u_0) \le \Dia^{Mk_t}(l^{\mathrm{top}}_{I_t}) \le z_{I_t}.$$</li>
+  </ul>
+  <p>Together with $\Dia^{Mn}(u_0) \le m_0$ from $(2)$, the first inequality of (G4) yields
+  $$\Dia^{Mn}(u_0) \le z_{I_1} \wedge \dots \wedge z_{I_m} \wedge m_0 \le r_A.$$
+  For $l^{\mathrm{dual}}_A$, applying $\Dia^{Mn}$ to the second inequality of (G4) and using join-distributivity of $\Dia^{Mn}$ gives
+  $$\Dia^{Mn}(l^{\mathrm{dual}}_A) \le \Dia^{Mn + I_1}(u_0) \vee \dots \vee \Dia^{Mn + I_m}(u_0) \vee \Dia^{Mn}(n_0) \le z_0.$$
+  Similarly, for each $I$ with $C_I = A$, we have $\Dia^{Mn + I_t}(u_0) \le z_0 \le z_I$ by (G1) and $\Dia^{Mn}(n_{I,0}) \le z_I$ by $(2)$, so applying $\Dia^{Mn}$ to the third inequality of (G4) yields $\Dia^{Mn}(l^{\mathrm{top}}_I) \le z_I$. This completes the induction for $(3)$.</p>
+
+  <p>Finally, choose $a^n \in L_G(S)$. Iterating $v_{\mathrm{test}} \le \Dia(v_{\mathrm{test}})$ from (G5) gives $v_{\mathrm{test}} \le \Dia^{Mn}(v_{\mathrm{test}})$, so $v_{\mathrm{test}} \le l^{\mathrm{dual}}_S$ and $(3)$ yield
+  $$v_{\mathrm{test}} \le \Dia^{Mn}(v_{\mathrm{test}}) \le \Dia^{Mn}(l^{\mathrm{dual}}_S) \le z_0.$$
+  <span class="math-qed">$\square$</span></p>
+</div>
+
+<p>To prove the converse when $L_G(S) = \emptyset$, we use the two-sorted polarity-based semantics ($\mathrm{LE}$-frames and $\mathrm{LE}$-models) for non-distributive modal logics developed by Conradie, Palmigiano, et al. [2, 3].</p>
+
+<p>Recall that a <em>polarity</em> is a triple $\mathfrak{P} = (A,X,I)$, where $A$ is a set of <em>objects</em>, $X$ is a set of <em>features</em>, and $I \subseteq A \times X$ is an incidence relation. For $B \subseteq A$ and $Y \subseteq X$, define
+$$B^\uparrow := \{x \in X : \forall a \in B,\; a \mathrel{I} x\}, \qquad Y^\downarrow := \{a \in A : \forall x \in Y,\; a \mathrel{I} x\}.$$
+A subset $B \subseteq A$ (resp. $Y \subseteq X$) is <em>Galois-stable</em> if $B^{\uparrow\downarrow} = B$ (resp. $Y^{\downarrow\uparrow} = Y$). A <em>formal concept</em> of $\mathfrak{P}$ is a pair $c = (\ext{c},\inten{c}) \in \mathcal{P}(A) \times \mathcal{P}(X)$ such that $\ext{c}^\uparrow = \inten{c}$ and $\inten{c}^\downarrow = \ext{c}$. Ordered by $c_1 \le c_2 \iff \ext{c_1} \subseteq \ext{c_2} \iff \inten{c_2} \subseteq \inten{c_1}$, the formal concepts of $\mathfrak{P}$ form a complete lattice $\mathfrak{P}^+$ with binary meet and join
+$$c_1 \wedge c_2 = \big(\ext{c_1} \cap \ext{c_2},\; (\ext{c_1} \cap \ext{c_2})^\uparrow\big), \qquad c_1 \vee c_2 = \big((\inten{c_1} \cap \inten{c_2})^\downarrow,\; \inten{c_1} \cap \inten{c_2}\big).$$</p>
+
+<p>An <em>$\mathrm{LE}$-frame</em> (for $\{\wedge,\vee,\Dia\}$) is a tuple $\mathfrak{F} = (A,X,I,R_\Dia)$ such that $\mathfrak{P} = (A,X,I)$ is a polarity and $R_\Dia \subseteq X \times A$ is <em>$I$-compatible</em>, meaning that for every $a \in A$ and $x \in X$, the sections
+$$R_\Dia^{(0)}[a] := \{y \in X : y \mathrel{R_\Dia} a\} \qquad\text{and}\qquad R_\Dia^{(1)}[x] := \{b \in A : x \mathrel{R_\Dia} b\}$$
+are Galois-stable in $X$ and $A$, respectively. For $B \subseteq A$ and $Y \subseteq X$, write $R_\Dia^{(0)}[B] := \{y \in X : \forall b \in B,\; y \mathrel{R_\Dia} b\} = \bigcap_{b \in B} R_\Dia^{(0)}[b]$ and $R_\Dia^{(1)}[Y] := \{b \in A : \forall y \in Y,\; y \mathrel{R_\Dia} b\} = \bigcap_{y \in Y} R_\Dia^{(1)}[y]$. Since intersections of Galois-stable sets are Galois-stable, the <em>complex algebra</em> $\mathfrak{F}^+ = (\mathfrak{P}^+,\wedge,\vee,\Dia^{\mathfrak{P}^+})$ is well-defined by setting
+$$\Dia^{\mathfrak{P}^+}(c) := \Big(\big(R_\Dia^{(0)}[\ext{c}]\big)^\downarrow,\; R_\Dia^{(0)}[\ext{c}]\Big) \qquad (c \in \mathfrak{P}^+).$$
+Moreover, $\mathfrak{F}^+ \in \Kdia$: defining $\blacksquare^{\mathfrak{P}^+}(d) := \big(R_\Dia^{(1)}[\inten{d}],\; R_\Dia^{(1)}[\inten{d}]^\uparrow\big) \in \mathfrak{P}^+$, we have for all $c,d \in \mathfrak{P}^+$,
+$$\begin{aligned}
+  \Dia^{\mathfrak{P}^+}(c) \le d
+  &\iff \inten{d} \subseteq R_\Dia^{(0)}[\ext{c}]
+   \iff \forall x \in \inten{d},\,\forall a \in \ext{c},\; x \mathrel{R_\Dia} a \\
+  &\iff \ext{c} \subseteq R_\Dia^{(1)}[\inten{d}]
+   \iff c \le \blacksquare^{\mathfrak{P}^+}(d).
+\end{aligned}$$</p>
+
+<p>An <em>$\mathrm{LE}$-model</em> over variables $V_0$ is a pair $\mathfrak{M} = (\mathfrak{F},V)$ where $\mathfrak{F} = (A,X,I,R_\Dia)$ is an $\mathrm{LE}$-frame and $V \colon V_0 \to \mathfrak{P}^+$ is a valuation (with unique homomorphic extension $\overline{V}$ to all $\{\wedge,\vee,\Dia\}$-terms). The satisfaction relation $\Vdash$ (between objects $a \in A$ and terms) and co-satisfaction relation $\succ$ (between features $x \in X$ and terms) are defined inductively by:
+$$\begin{aligned}
+  \mathfrak{M}, a \Vdash p &\iff a \in \ext{V(p)}, \\
+  \mathfrak{M}, x \succ p &\iff x \in \inten{V(p)}, \\
+  \mathfrak{M}, a \Vdash \varphi \wedge \psi &\iff \mathfrak{M}, a \Vdash \varphi \text{ and } \mathfrak{M}, a \Vdash \psi, \\
+  \mathfrak{M}, x \succ \varphi \wedge \psi &\iff \forall a \in A\;(\mathfrak{M}, a \Vdash \varphi \wedge \psi \Rightarrow a \mathrel{I} x), \\
+  \mathfrak{M}, a \Vdash \varphi \vee \psi &\iff \forall x \in X\;(\mathfrak{M}, x \succ \varphi \vee \psi \Rightarrow a \mathrel{I} x), \\
+  \mathfrak{M}, x \succ \varphi \vee \psi &\iff \mathfrak{M}, x \succ \varphi \text{ and } \mathfrak{M}, x \succ \psi, \\
+  \mathfrak{M}, a \Vdash \Dia \varphi &\iff \forall x \in X\;(\mathfrak{M}, x \succ \Dia \varphi \Rightarrow a \mathrel{I} x), \\
+  \mathfrak{M}, x \succ \Dia \varphi &\iff \forall a \in A\;(\mathfrak{M}, a \Vdash \varphi \Rightarrow x \mathrel{R_\Dia} a).
+\end{aligned}$$
+A routine induction on $\varphi$ shows that $\ext{\overline{V}(\varphi)} = \{a \in A : \mathfrak{M}, a \Vdash \varphi\}$ and $\inten{\overline{V}(\varphi)} = \{x \in X : \mathfrak{M}, x \succ \varphi\}$ [2, 3]. Writing $\mathfrak{M} \models (\varphi \le \psi)$ for $\overline{V}(\varphi) \le_{\mathfrak{F}^+} \overline{V}(\psi)$, we therefore have
+$$\mathfrak{M} \models (\varphi \le \psi) \iff \forall a \in A\;(\mathfrak{M}, a \Vdash \varphi \Rightarrow \mathfrak{M}, a \Vdash \psi) \iff \forall x \in X\;(\mathfrak{M}, x \succ \psi \Rightarrow \mathfrak{M}, x \succ \varphi). \qquad (4)$$</p>
+
+<div class="math-thm">
+  <p><strong>Lemma 5 (Graded $\mathrm{LE}$-Model).</strong> Let $V_0$ be a finite set and let $(S_N)_{N \ge 0}$ be a sequence of binary relations on $V_0$ such that $(p,p) \in S_0$ for all $p \in V_0$ and $S_a \circ S_b \subseteq S_{a+b}$ for all $a,b \in \mathbb{N}$. Put $A := \mathbb{N} \times V_0$ and $X := \mathbb{N} \times V_0$, define $I \subseteq A \times X$ and $R_\Dia \subseteq X \times A$ by
+  $$(a,u) \mathrel{I} (b,w) \iff (u,w) \in S_{a+b}, \qquad (b,w) \mathrel{R_\Dia} (a,u) \iff (u,w) \in S_{a+b+1},$$
+  and define $V \colon V_0 \to \mathfrak{P}^+$ by $V(p) := (\{(0,p)\}^{\uparrow\downarrow}, \{(0,p)\}^\uparrow)$ for $p \in V_0$. Then:</p>
+  <ol style="list-style: none; padding-left: 0.4rem;">
+    <li><strong>(i)</strong> $\mathfrak{F} = (A,X,I,R_\Dia)$ is an $\mathrm{LE}$-frame (so $\mathfrak{F}^+ \in \Kdia$), and $\mathfrak{M} = (\mathfrak{F},V)$ is an $\mathrm{LE}$-model.</li>
+    <li><strong>(ii)</strong> For all $p \in V_0$, $k \in \mathbb{N}$, and $(b,w) \in X$,
+      $$\mathfrak{M}, (b,w) \succ \Dia^k(p) \iff (p,w) \in S_{k+b}.$$</li>
+    <li><strong>(iii)</strong> For all $p,q \in V_0$ and $k \in \mathbb{N}$,
+      $$\mathfrak{M} \models (\Dia^k(p) \le q) \iff (p,q) \in S_k.$$</li>
+  </ol>
+</div>
+
+<div class="math-proof">
+  <p><span class="math-proof-head">Proof.</span> (i) For every $(a,u) \in A$ and $(b,w) \in X$, since $a + b + 1 = (a+1) + b = a + (b+1)$, we have
+  $$R_\Dia^{(0)}[(a,u)] = \{(a+1,u)\}^\uparrow \qquad\text{and}\qquad R_\Dia^{(1)}[(b,w)] = \{(b+1,w)\}^\downarrow,$$
+  which are Galois-stable in $X$ and $A$, respectively. Thus $R_\Dia$ is $I$-compatible, so $\mathfrak{F}$ is an $\mathrm{LE}$-frame and $\mathfrak{M} = (\mathfrak{F},V)$ is an $\mathrm{LE}$-model.</p>
+
+  <p>(ii) We proceed by induction on $k \in \mathbb{N}$. For $k = 0$, $\mathfrak{M}, (b,w) \succ p \iff (b,w) \in \{(0,p)\}^\uparrow \iff (0,p) \mathrel{I} (b,w) \iff (p,w) \in S_b$. Assuming the equivalence holds for $k$, we have $\inten{\overline{V}(\Dia^k(p))} = \{(k,p)\}^\uparrow$ and hence $\ext{\overline{V}(\Dia^k(p))} = \{(k,p)\}^{\uparrow\downarrow}$. Therefore,
+  $$\begin{aligned}
+    \mathfrak{M}, (b,w) \succ \Dia^{k+1}(p)
+    &\iff \forall (a,u) \in \{(k,p)\}^{\uparrow\downarrow},\; (b,w) \mathrel{R_\Dia} (a,u) \\
+    &\iff \{(k,p)\}^{\uparrow\downarrow} \subseteq R_\Dia^{(1)}[(b,w)] = \{(b+1,w)\}^\downarrow \\
+    &\iff (k,p) \in \{(b+1,w)\}^\downarrow
+     \iff (p,w) \in S_{k+b+1},
+  \end{aligned}$$
+  where the third equivalence uses Galois-stability of $\{(b+1,w)\}^\downarrow$.</p>
+
+  <p>(iii) By $(4)$ and (ii), $\mathfrak{M} \models (\Dia^k(p) \le q)$ holds if and only if $(q,w) \in S_b \implies (p,w) \in S_{k+b}$ for all $(b,w) \in X$. If this condition holds, taking $(b,w) = (0,q)$ and using $(q,q) \in S_0$ gives $(p,q) \in S_k$; conversely, if $(p,q) \in S_k$, then $S_k \circ S_b \subseteq S_{k+b}$ yields $(p,w) \in S_{k+b}$ whenever $(q,w) \in S_b$. <span class="math-qed">$\square$</span></p>
+</div>
+
+<div class="math-thm">
+  <p><strong>Lemma 6 (Soundness).</strong> If $L_G(S) = \emptyset$, then $\Kdia \not\models (\Phi_G \implies v_{\mathrm{test}} \le z_0)$.</p>
+</div>
+
+<div class="math-proof">
+  <p><span class="math-proof-head">Proof.</span> Assume $L_G(S) = \emptyset$. Consider the weighted directed graph $\Gamma_G$ on vertex set $V_0$, with edge weights in $\mathbb{N}$, consisting of the following directed edges:</p>
+  <ol style="list-style: none; padding-left: 0.4rem;">
+    <li><strong>(1)</strong> $z_0 \xrightarrow{0} z_I$ ($1 \le I \le K$) and $v_{\mathrm{test}} \xrightarrow{0} l^{\mathrm{dual}}_S$;</li>
+    <li><strong>(2)</strong> $u_0 \xrightarrow{0} m_0$, $n_0 \xrightarrow{0} z_0$, $n_{I,0} \xrightarrow{0} z_I$ ($1 \le I \le K$), and for $0 \le i < M$,
+      $$m_i \xrightarrow{1} m_{(i+1)\bmod M}, \qquad n_{(i+1)\bmod M} \xrightarrow{1} n_i, \qquad n_{I,(i+1)\bmod M} \xrightarrow{1} n_{I,i};$$</li>
+    <li><strong>(3)</strong> $r_{B_I} \xrightarrow{I} l^{\mathrm{dual}}_{C_I}$ and $r_{B_I} \xrightarrow{0} l^{\mathrm{top}}_I$ for each $1 \le I \le K$ with $e_I = (B_I,C_I)$;</li>
+    <li><strong>(4)</strong> for every $A \in \mathcal{N}$ and every $a^n \in L_G(A)$, the edges $u_0 \xrightarrow{Mn} r_A$, $l^{\mathrm{dual}}_A \xrightarrow{Mn} z_0$, and $l^{\mathrm{top}}_I \xrightarrow{Mn} z_I$ for each $1 \le I \le K$ with $C_I = A$.</li>
+  </ol>
+  <p>For each $N \in \mathbb{N}$, define $(p,q) \in S_N$ if and only if there exists a directed path from $p$ to $q$ in $\Gamma_G$ of total weight $N$. Trivial ($0$-edge) paths give $(p,p) \in S_0$, and concatenation of paths gives $S_a \circ S_b \subseteq S_{a+b}$. Let $\mathfrak{M}_G = (\mathfrak{F}_G,V)$ be the graded $\mathrm{LE}$-model associated to $(S_N)_{N \ge 0}$ by Lemma 5, with complex algebra $\mathfrak{F}_G^+ \in \Kdia$.</p>
+
+  <p>Observe the structure of paths in $\Gamma_G$:</p>
+  <ul>
+    <li><em>Clocks:</em> No edge leaves $\{m_0,\dots,m_{M-1}\}$, and only $u_0 \xrightarrow{0} m_0$ enters it; hence $(u,m_0) \in S_a$ holds iff either $u = u_0$ and $a \equiv 0 \pmod{M}$, or $u = m_i$ and $a \equiv -i \pmod{M}$ (and no $m_i$ has a path to any $z_J$). Symmetrically, no edge enters $\{n_0,\dots,n_{M-1}\}$ from outside and it exits solely via $n_0 \xrightarrow{0} z_0$ (and $z_0 \xrightarrow{0} z_J$), so $(n_0,w) \in S_b$ holds iff either $w = n_{(-b)\bmod M}$, or $b \equiv 0 \pmod{M}$ and $w \in \{z_0,z_1,\dots,z_K\}$. Likewise, $(n_{I,0},w) \in S_b$ holds iff either $w = n_{I,(-b)\bmod M}$, or $b \equiv 0 \pmod{M}$ and $w = z_I$. Note that $u_0$ has no path to any $n_i$ or $n_{I,i}$.</li>
+    <li><em>Paths from $u_0$ to $z_0$ and $z_J$:</em> Outside the clock cycles, every edge moves strictly along the layers
+      $$\{v_{\mathrm{test}},u_0\} \to \{r_A\} \to \{l^{\mathrm{dual}}_A, l^{\mathrm{top}}_I\} \to \{z_0\} \to \{z_1,\dots,z_K\}.$$
+      Consequently, every path from $u_0$ to $z_0$ has the form $u_0 \xrightarrow{Mj} r_{B_I} \xrightarrow{I} l^{\mathrm{dual}}_{C_I} \xrightarrow{Mk} z_0$ of weight $M(j+k) + I$ with $a^j \in L_G(B_I)$ and $a^k \in L_G(C_I)$. Since $1 \le I \le K < M$, the remainder modulo $M$ uniquely determines $I$, and $j + k \ge 2$; therefore, for all $q \in \mathbb{N}$ and $1 \le I \le K$,
+      $$(u_0,z_0) \in S_{Mq + I} \iff q \ge 2 \text{ and } a^q \in L_G(B_I C_I). \qquad (5)$$
+      Similarly, a path from $u_0$ to $z_J$ ($1 \le J \le K$) either factors through $z_0 \xrightarrow{0} z_J$ (of weight $\equiv I \not\equiv 0 \pmod{M}$) or takes the unshifted bridge $u_0 \xrightarrow{Mj} r_{B_J} \xrightarrow{0} l^{\mathrm{top}}_J \xrightarrow{Mk} z_J$ (of weight $M(j+k) \equiv 0 \pmod{M}$). Hence, for all $q \in \mathbb{N}$ and $1 \le I,J \le K$,
+      $$\begin{aligned}
+        (u_0,z_J) \in S_{Mq} &\iff q \ge 2 \text{ and } a^q \in L_G(B_J C_J), && (6) \\
+        (u_0,z_J) \in S_{Mq + I} &\iff q \ge 2 \text{ and } a^q \in L_G(B_I C_I). && (7)
+      \end{aligned}$$</li>
+  </ul>
+
+  <p>We verify using $(4)$ that $\mathfrak{M}_G$ validates (G1)–(G5) and refutes $v_{\mathrm{test}} \le z_0$:</p>
+
+  <p><em>(G1)–(G3) and $v_{\mathrm{test}} \le l^{\mathrm{dual}}_S$:</em> Each of these inequalities has the form $\Dia^k(p) \le q$ where $p \xrightarrow{k} q$ is an edge of $\Gamma_G$ (for (G2), $(A \to a) \in P$ implies $a^1 \in L_G(A)$, providing the weight-$M$ edges in (4)). Thus $(p,q) \in S_k$, so $\mathfrak{M}_G \models (\Dia^k(p) \le q)$ by Lemma 5(iii).</p>
+
+  <p><em>(G4):</em> Fix a rule $(A \to e_{I_1} \ \& \ \dots \ \& \ e_{I_m}) \in P$.</p>
+  <ul>
+    <li><em>Prefix inequality (via $\Vdash$ on objects):</em> Suppose $\mathfrak{M}_G, (a,u) \Vdash z_{I_1} \wedge \dots \wedge z_{I_m} \wedge m_0$, so $\mathfrak{M}_G, (a,u) \Vdash m_0$ and $\mathfrak{M}_G, (a,u) \Vdash z_{I_t}$ for all $1 \le t \le m$. For any variable $p \in V_0$, $(p,p) \in S_0$ gives $\mathfrak{M}_G, (0,p) \succ p$, so $\mathfrak{M}_G, (a,u) \Vdash p$ implies $(a,u) \mathrel{I} (0,p)$, i.e., $(u,p) \in S_a$. Applying this to $m_0$ and $z_{I_t}$ yields $(u,m_0) \in S_a$ and $(u,z_{I_t}) \in S_a$ ($1 \le t \le m$). Since no $m_i$ can reach $z_{I_1}$, we must have $u = u_0$ and $a = Mq$ for some $q \in \mathbb{N}$; by $(6)$, $q \ge 2$ and $a^q \in \bigcap_{t=1}^m L_G(B_{I_t} C_{I_t}) \subseteq L_G(A)$. Hence $u_0 \xrightarrow{Mq} r_A$ is an edge of $\Gamma_G$, so $(u_0,r_A) \in S_{Mq}$. For every $(b,w) \in X$ with $\mathfrak{M}_G, (b,w) \succ r_A$ (that is, $(r_A,w) \in S_b$), path concatenation yields $(u_0,w) \in S_{Mq+b}$, i.e., $(Mq,u_0) \mathrel{I} (b,w)$; therefore $\mathfrak{M}_G, (a,u) \Vdash r_A$.</li>
+    <li><em>Dual-suffix inequality (via $\succ$ on features):</em> Suppose $\mathfrak{M}_G, (b,w) \succ \Dia^{I_1}(u_0) \vee \dots \vee \Dia^{I_m}(u_0) \vee n_0$. By the co-satisfaction clause for $\vee$ and Lemma 5(ii), this means $(n_0,w) \in S_b$ and $(u_0,w) \in S_{I_t + b}$ for all $1 \le t \le m$. Since $u_0$ cannot reach any $n_i$, the characterization of $(n_0,w) \in S_b$ forces $b = Mq$ ($q \in \mathbb{N}$) and $w \in \{z_0,z_1,\dots,z_K\}$. By $(5)$ and $(7)$, $(u_0,w) \in S_{Mq + I_t}$ implies $q \ge 2$ and $a^q \in \bigcap_{t=1}^m L_G(B_{I_t} C_{I_t}) \subseteq L_G(A)$. Hence $l^{\mathrm{dual}}_A \xrightarrow{Mq} z_0$ is an edge of $\Gamma_G$ (followed by $z_0 \xrightarrow{0} z_J$ if $w = z_J$), so $(l^{\mathrm{dual}}_A,w) \in S_{Mq} = S_b$, i.e., $\mathfrak{M}_G, (b,w) \succ l^{\mathrm{dual}}_A$.</li>
+    <li><em>Top-suffix inequalities (via $\succ$ on features):</em> For each $1 \le I \le K$ with $C_I = A$, suppose $\mathfrak{M}_G, (b,w) \succ \Dia^{I_1}(u_0) \vee \dots \vee \Dia^{I_m}(u_0) \vee n_{I,0}$. Then $(n_{I,0},w) \in S_b$ and $(u_0,w) \in S_{I_t + b}$ ($1 \le t \le m$), forcing $b = Mq$ and $w = z_I$ with $q \ge 2$ and $a^q \in L_G(A) = L_G(C_I)$. This gives the edge $l^{\mathrm{top}}_I \xrightarrow{Mq} z_I$, so $(l^{\mathrm{top}}_I,z_I) \in S_{Mq}$, i.e., $\mathfrak{M}_G, (b,w) \succ l^{\mathrm{top}}_I$.</li>
+  </ul>
+
+  <p><em>(G5) and refutation of $v_{\mathrm{test}} \le z_0$:</em> Because $L_G(S) = \emptyset$, the vertex $l^{\mathrm{dual}}_S$ has out-degree $0$ in $\Gamma_G$. Since $v_{\mathrm{test}} \xrightarrow{0} l^{\mathrm{dual}}_S$ is the only outgoing edge from $v_{\mathrm{test}}$, we have $(v_{\mathrm{test}},w) \in S_N$ only when $N = 0$ and $w \in \{v_{\mathrm{test}}, l^{\mathrm{dual}}_S\}$. By Lemma 5(ii), no $(b,w) \in X$ satisfies $\mathfrak{M}_G, (b,w) \succ \Dia(v_{\mathrm{test}})$ (as $1 + b \ge 1$), so $\mathfrak{M}_G \models (v_{\mathrm{test}} \le \Dia(v_{\mathrm{test}}))$ holds vacuously. On the other hand, $(z_0,z_0) \in S_0$ and $(v_{\mathrm{test}},z_0) \notin S_0$ give $\mathfrak{M}_G, (0,z_0) \succ z_0$ and $\mathfrak{M}_G, (0,z_0) \not\succ v_{\mathrm{test}}$, so $\mathfrak{M}_G \not\models (v_{\mathrm{test}} \le z_0)$.</p>
+
+  <p>Evaluating in the complex algebra $\mathfrak{F}_G^+ \in \Kdia$ under $V$ therefore satisfies $\Phi_G$ and refutes $v_{\mathrm{test}} \le z_0$. <span class="math-qed">$\square$</span></p>
+</div>
+
+<div class="math-proof">
+  <p><span class="math-proof-head">Proof of Theorem 1.</span> Given a unary conjunctive grammar $G = (\{a\},\mathcal{N},P,S)$ in binary normal form, the finite set of $\{\wedge,\vee,\Dia\}$-inequalities $\Phi_G$ is effectively computable from $G$. By Lemmas 4 and 6,
+  $$L_G(S) \neq \emptyset \iff \Kdia \models (\Phi_G \implies v_{\mathrm{test}} \le z_0) \iff \Vdiabox \models (\Phi_G \implies v_{\mathrm{test}} \le z_0),$$
+  where the second equivalence holds because $\Phi_G \implies v_{\mathrm{test}} \le z_0$ is $\Box$-free and $\Kdia$ is the $\{\wedge,\vee,\Dia\}$-reduct of $\Vdiabox$. Since emptiness of unary conjunctive grammars in binary normal form is undecidable [4], both quasi-equational theories are undecidable. <span class="math-qed">$\square$</span></p>
+</div>
+
+<h3>References</h3>
+<ol>
+  <li>W. Buszkowski, <em>Interpolation and FEP for logics of residuated algebras</em>, Logic Journal of the IGPL <strong>19</strong> (2011), no. 3, 437–454.</li>
+  <li>W. Conradie, S. Frittella, A. Palmigiano, M. Piazzai, A. Tzimoulis, and N. Wijnberg, <em>Categories: How I learned to stop worrying and love two sorts</em>, in <em>Logic, Language, Information, and Computation (WoLLIC 2017)</em>, Lecture Notes in Computer Science, vol. 10388, Springer, 2017, pp. 92–109.</li>
+  <li>W. Conradie, A. Palmigiano, C. Robinson, and N. Wijnberg, <em>Non-distributive logics: from semantics to meaning</em>, in A. Rezuș (ed.), <em>Contemporary Logic and Computing</em>, Landscapes in Logic, vol. 1, College Publications, 2020.</li>
+  <li>A. Jeż and A. Okhotin, <em>Conjunctive grammars over a unary alphabet: undecidability and unbounded growth</em>, Theory of Computing Systems <strong>46</strong> (2010), no. 1, 27–58.</li>
+  <li>A. Okhotin, <em>Conjunctive grammars</em>, Journal of Automata, Languages and Combinatorics <strong>6</strong> (2001), no. 4, 519–535.</li>
+</ol>`
+      },
+
+      {
         id: "monotone-map-b4",
         enabled: true,
-        defaultOpen: true,
+        defaultOpen: false,
         date: "Dec 2026",
         status: "sketch", // Change to "verified" anytime if you wish to mark it Checked
         tool: "AI-Generated Proof",

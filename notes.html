@@ -106,7 +106,7 @@
 
   <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2"></script>
+  <script src="data.js?v=3"></script>
   <script>
     (function () {
       "use strict";
@@ -208,7 +208,12 @@
             ],
             macros: {
               "\\im": "\\operatorname{im}",
-              "\\id": "\\operatorname{id}"
+              "\\id": "\\operatorname{id}",
+              "\\Dia": "\\Diamond",
+              "\\Kdia": "\\mathcal{K}_{\\Diamond}",
+              "\\Vdiabox": "\\mathcal{V}_{\\Diamond,\\Box}",
+              "\\ext": "[\\![#1]\\!]",
+              "\\inten": "(\\![#1]\\!)"
             },
             throwOnError: false
           });
@@ -336,18 +341,21 @@
         });
 
         // Open deep-linked note automatically if URL has #note-id
-        if (window.location.hash) {
-          const targetId = window.location.hash.slice(1);
+        function openHashTarget() {
+          if (!window.location.hash) return;
+          const targetId = decodeURIComponent(window.location.hash.slice(1));
           const drawer = document.getElementById("details-" + targetId);
           const btn = document.getElementById("btn-details-" + targetId);
           if (drawer && !drawer.classList.contains("open")) {
             drawer.classList.add("open");
             if (btn) {
               btn.classList.add("open");
-              btn.textContent = "Hide Note / Sketch";
+              btn.textContent = "Hide Full Proof";
             }
           }
         }
+        openHashTarget();
+        window.addEventListener("hashchange", openHashTarget);
 
         renderMath();
       }
